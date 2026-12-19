@@ -280,6 +280,10 @@ button {
   margin-bottom: var(--space-xl);
 }
 
+.section.is-hidden {
+  display: none;
+}
+
 /* Events: text index rows (zaid-style), date column on the left. */
 .events-list {
   list-style: none;
