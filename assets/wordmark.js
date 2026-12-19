@@ -40,7 +40,7 @@
 
     var data = octx.getImageData(0, 0, W, H).data;
     var step = Math.max(4, Math.round(W / 220));
-    var barW = step * 0.62;
+    barW = step * 0.62;
     bars = [];
     for (var x = 0; x < W; x += step) {
       var top = -1;
