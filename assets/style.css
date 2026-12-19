@@ -73,8 +73,10 @@ body {
   font-family: var(--font-sans);
   font-size: var(--font-size-body);
   font-weight: 400;
-  line-height: var(--line-height-body);
-  letter-spacing: -0.01em;
+  line-height: 1.62;
+  letter-spacing: -0.011em;
+  font-feature-settings: "cv11", "ss01", "liga", "kern";
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -237,7 +239,7 @@ button {
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.032em;
   color: var(--color-fg);
 }
 
@@ -257,10 +259,11 @@ button {
   color: var(--color-fg);
   margin-bottom: var(--space-xl);
   margin-top: 0.25rem;
+  line-height: 1.65;
 }
 
 .bio p + p {
-  margin-top: 0.75rem;
+  margin-top: 0.8rem;
 }
 
 .meta-line {
@@ -464,7 +467,7 @@ a.event-thumb:focus-visible {
   font-size: var(--font-size-lg);
   font-weight: 600;
   line-height: var(--line-height-lg);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
   color: var(--color-fg-soft);
   margin-bottom: 0.75rem;
 }
@@ -494,11 +497,13 @@ a.event-thumb:focus-visible {
   font-size: var(--font-size-body);
   font-weight: 600;
   line-height: var(--line-height-sm);
+  letter-spacing: -0.022em;
 }
 
 .entry-body {
   margin-top: 0.75rem;
   color: var(--color-fg);
+  line-height: 1.62;
 }
 
 .entry-body p + p {
@@ -607,7 +612,7 @@ a.event-thumb:focus-visible {
   font-family: var(--font-display);
   font-size: var(--font-size-xl);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.032em;
   margin-bottom: 1rem;
 }
 
