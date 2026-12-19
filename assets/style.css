@@ -149,14 +149,14 @@ button {
   scroll-margin-top: 1rem;
 }
 
-/* Full-width live EQ banner. */
+/* Full-width live EQ banner, pinned to the bottom of the page. */
 .wordmark {
   display: block;
   width: 100vw;
   margin-left: calc(50% - 50vw);
   height: clamp(6rem, 18vw, 10rem);
-  margin-top: 0;
-  margin-bottom: 2rem;
+  margin-top: 4rem;
+  margin-bottom: 0;
   color: var(--color-fg);
   opacity: 0.9;
 }
