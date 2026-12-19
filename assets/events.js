@@ -83,18 +83,26 @@
       items
         .map(function (item) {
           var desc = formatDescription(item);
+          var linkAttrs = item.href
+            ? ' href="' +
+              escapeHtml(item.href) +
+              '" target="_blank" rel="noopener noreferrer"'
+            : "";
           return (
             '<li class="event-item">' +
-            thumb(item) +
-            '<div class="event-body">' +
-            '<div class="event-head">' +
-            '<p class="event-title">' +
-            escapeHtml(item.title) +
-            "</p>" +
+            '<div class="event-when">' +
             timeEl(item) +
             "</div>" +
-            (desc ? '<p class="event-desc">' + desc + "</p>" : "") +
-            "</div>" +
+            '<a class="event-main"' +
+            linkAttrs +
+            ">" +
+            '<span class="event-title">' +
+            escapeHtml(item.title) +
+            "</span>" +
+            (desc
+              ? '<span class="event-desc">' + desc + "</span>"
+              : "") +
+            "</a>" +
             "</li>"
           );
         })
