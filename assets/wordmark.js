@@ -10,6 +10,7 @@
   var word = canvas.getAttribute("data-word") || "latte";
   var GLYPHS = ".·:;+ matr*ox#%@".split("");
   var dots = [];
+  var links = [];
   var W = 0;
   var H = 0;
   var dpr = 1;
@@ -44,9 +45,12 @@
     var gap = Math.max(5, Math.round(size / 13));
     lastGap = gap;
     dots = [];
+    links = [];
+    var grid = {};
     for (var y = 0; y < H; y += gap) {
       for (var x = 0; x < W; x += gap) {
         if (data[(y * W + x) * 4 + 3] > 110) {
+          var idx = dots.length;
           dots.push({
             x: x + gap / 2,
             y: y + gap / 2,
@@ -55,6 +59,14 @@
             speed: 0.6 + Math.random() * 1.2,
             glyph: Math.random() < 0.16 ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : null,
           });
+          var key = x + ":" + y;
+          grid[key] = idx;
+          // faint mesh links to left/up neighbours -> graph / neural-net feel
+          var neighbors = [key, x - gap + ":" + y, x + ":" + (y - gap), (x - gap) + ":" + (y - gap), (x + gap) + ":" + (y - gap)];
+          for (var n = 1; n < neighbors.length; n++) {
+            var other = grid[neighbors[n]];
+            if (other !== undefined && other < idx) links.push([other, idx]);
+          }
         }
       }
     }
@@ -65,6 +77,25 @@
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = color();
     ctx.strokeStyle = color();
+
+    // slow highlight wave sweeping across the word (token-stream feel)
+    var sweepX = reduce ? W * 0.5 : ((t * 60) % (W + 320)) - 160;
+    var sigma = 90;
+
+    // faint mesh between close dots
+    ctx.lineWidth = 1;
+    for (var l = 0; l < links.length; l++) {
+      var a = dots[links[l][0]];
+      var b = dots[links[l][1]];
+      var midX = (a.x + b.x) / 2;
+      var wave = Math.exp(-((midX - sweepX) * (midX - sweepX)) / (2 * sigma * sigma));
+      ctx.globalAlpha = 0.07 + wave * 0.22;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+
     var influence = 110;
     for (var i = 0; i < dots.length; i++) {
       var d = dots[i];
@@ -78,11 +109,12 @@
         push = f * f * 14;
         glow = f;
       }
+      var wave2 = Math.exp(-((d.x - sweepX) * (d.x - sweepX)) / (2 * sigma * sigma));
       var px = d.x + (dx / dist) * push;
       var py = d.y + (dy / dist) * push;
       var pulse = reduce ? 1 : 0.75 + 0.25 * Math.sin(t * d.speed + d.phase);
-      var a = Math.min(1, (0.4 + 0.35 * pulse) + glow * 0.6);
-      ctx.globalAlpha = a;
+      var a2 = Math.min(1, (0.4 + 0.35 * pulse) + glow * 0.6 + wave2 * 0.35);
+      ctx.globalAlpha = a2;
       if (d.glyph && !reduce) {
         ctx.font = Math.round(dotGapSize() * 1.05) + "px ui-monospace, monospace";
         ctx.textAlign = "center";
@@ -90,7 +122,7 @@
         ctx.fillText(d.glyph, px, py);
       } else {
         ctx.beginPath();
-        ctx.arc(px, py, d.r * (1 + glow * 0.9) * pulse, 0, Math.PI * 2);
+        ctx.arc(px, py, d.r * (1 + glow * 0.9 + wave2 * 0.5) * pulse, 0, Math.PI * 2);
         ctx.fill();
       }
     }
