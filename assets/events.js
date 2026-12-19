@@ -24,6 +24,27 @@
     return html;
   }
 
+  function thumb(item) {
+    var label = escapeHtml(item.title || "Event");
+    var inner = item.image
+      ? '<img src="' +
+        escapeHtml(item.image) +
+        '" alt="" loading="lazy" decoding="async" width="48" height="48" />'
+      : '<span class="event-thumb-fallback" aria-hidden="true"></span>';
+    if (item.href) {
+      return (
+        '<a class="event-thumb" href="' +
+        escapeHtml(item.href) +
+        '" target="_blank" rel="noopener noreferrer" aria-label="' +
+        label +
+        '">' +
+        inner +
+        "</a>"
+      );
+    }
+    return '<span class="event-thumb" aria-hidden="true">' + inner + "</span>";
+  }
+
   function timeEl(item) {
     var label = escapeHtml(item.dateLabel || item.date || "");
     if (item.date) {
@@ -56,14 +77,15 @@
             : "";
           return (
             '<li class="event-item">' +
-            '<div class="event-when">' +
-            timeEl(item) +
-            "</div>" +
+            thumb(item) +
             '<a class="event-main"' +
             linkAttrs +
             ">" +
+            '<span class="event-head">' +
             '<span class="event-title">' +
             escapeHtml(item.title) +
+            "</span>" +
+            timeEl(item) +
             "</span>" +
             (desc
               ? '<span class="event-desc">' + desc + "</span>"
