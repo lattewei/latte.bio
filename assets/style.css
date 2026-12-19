@@ -52,7 +52,7 @@
 html {
   color-scheme: light;
   background: var(--color-bg);
-  font-size: 110%;
+  font-size: 95%;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -619,14 +619,97 @@ a.event-thumb:focus-visible {
   margin-top: 0.75rem;
 }
 
-.entry-img {
+/* Hover preview card (zaidmukaddam-style): floats above the link. */
+.hover-preview {
+  position: relative;
+}
+
+.hover-preview-card {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 10;
+  display: none;
+  width: 256px;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-fg) 4%, var(--color-bg));
+  box-shadow:
+    0 0 0 1px var(--color-border),
+    0 12px 32px -8px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  translate: -50% 4px;
+  scale: 0.96;
+  transform-origin: bottom;
+  transition:
+    opacity 0.15s var(--motion-ease-out),
+    translate 0.15s var(--motion-ease-out),
+    scale 0.15s var(--motion-ease-out);
+}
+
+@media (hover: hover) {
+  .hover-preview-card {
+    display: block;
+  }
+}
+
+.hover-preview:hover .hover-preview-card,
+.hover-preview:focus-visible .hover-preview-card {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+  transition-duration: 0.2s;
+  transition-delay: 80ms;
+}
+
+.hover-preview-card img {
   display: block;
   width: 100%;
-  max-width: 32rem;
   height: auto;
-  margin: 1rem auto 0;
-  border: 0;
-  border-radius: 0.6rem;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: top;
+  box-shadow: 0 -1px 0 var(--color-border);
+}
+
+.hover-preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.hover-preview-dots {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.hover-preview-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.hover-preview-dots i:nth-child(1) {
+  background: #ff5f57;
+}
+
+.hover-preview-dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.hover-preview-dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.hover-preview-addr {
+  flex: 1;
+  height: 10px;
+  margin-right: 34px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-fg) 8%, var(--color-bg));
 }
 
 .page-media {
