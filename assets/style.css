@@ -149,12 +149,12 @@ button {
   scroll-margin-top: 1rem;
 }
 
-/* Dot-matrix wordmark banner (full-bleed). */
+/* EQ wordmark banner (full-bleed). */
 .wordmark {
   display: block;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  height: clamp(9rem, 30vw, 16rem);
+  height: clamp(9rem, 26vw, 14rem);
   margin-top: 0;
   margin-bottom: 1.5rem;
   color: var(--color-fg);
