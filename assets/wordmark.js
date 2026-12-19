@@ -1,18 +1,18 @@
-/* EQ wordmark: vertical bars whose heights trace the word "latte",
-   animated like a live audio equalizer. */
+/* Full-width live EQ banner: animated bars, no text.
+   Bars breathe with layered sines and swell near the pointer. */
 (function () {
   var canvas = document.querySelector("canvas.wordmark");
   if (!canvas) return;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ctx = canvas.getContext("2d");
-  var word = canvas.getAttribute("data-word") || "latte";
   var bars = [];
   var W = 0;
   var H = 0;
   var dpr = 1;
   var t = 0;
   var mouse = { x: -9999 };
+  var barW = 6;
 
   function color() {
     return getComputedStyle(canvas).color || "#000";
@@ -27,62 +27,46 @@
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var off = document.createElement("canvas");
-    off.width = W;
-    off.height = H;
-    var octx = off.getContext("2d");
-    var size = Math.min(H * 1.05, W / (word.length * 0.62));
-    octx.font = "700 " + size + "px Inter, system-ui, sans-serif";
-    octx.textAlign = "center";
-    octx.textBaseline = "alphabetic";
-    octx.fillStyle = "#000";
-    octx.fillText(word, W / 2, H * 0.92);
-
-    var data = octx.getImageData(0, 0, W, H).data;
-    var step = Math.max(4, Math.round(W / 220));
-    barW = step * 0.62;
+    var step = Math.max(4, Math.round(W / 260));
+    barW = step * 0.58;
     bars = [];
     for (var x = 0; x < W; x += step) {
-      var top = -1;
-      var bottom = -1;
-      for (var y = 0; y < H; y++) {
-        if (data[(y * W + x) * 4 + 3] > 110) {
-          if (top < 0) top = y;
-          bottom = y;
-        }
-      }
-      if (top < 0) continue;
-      var h = bottom - top;
       bars.push({
         x: x + step / 2,
-        baseH: h,
-        y0: bottom,
         phase: Math.random() * Math.PI * 2,
-        speed: 1.6 + Math.random() * 2.4,
+        speed: 0.7 + Math.random() * 1.1,
+        wobble: 0.5 + Math.random() * 0.5,
       });
     }
     draw();
   }
 
+  function heightAt(b) {
+    // layered sines -> organic waveform, not a plain sine
+    var u = b.x / W;
+    var n =
+      0.55 * Math.sin(t * b.speed + b.phase + u * 9) +
+      0.3 * Math.sin(t * b.speed * 1.7 + b.phase * 2 + u * 23) +
+      0.15 * Math.sin(t * b.speed * 2.9 + u * 41);
+    return H * (0.08 + 0.3 * (0.5 + 0.5 * n) * b.wobble);
+  }
+
   function draw() {
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = color();
-    var influence = 130;
+    var influence = 150;
     for (var i = 0; i < bars.length; i++) {
       var b = bars[i];
       var dx = Math.abs(b.x - mouse.x);
       var glow = 0;
       if (dx < influence) glow = 1 - dx / influence;
-      var bounce = reduce ? 1 : 0.82 + 0.18 * Math.sin(t * b.speed + b.phase + b.x * 0.045);
-      var h = b.baseH * bounce * (1 + glow * 0.55);
-      var a = Math.min(1, 0.88 + glow * 0.12);
-      ctx.globalAlpha = a;
-      ctx.fillRect(b.x - barW / 2, b.y0 - h, barW, h);
+      var h = heightAt(b) * (1 + glow * 1.6);
+      if (h > H) h = H;
+      ctx.globalAlpha = Math.min(1, 0.55 + glow * 0.45);
+      ctx.fillRect(b.x - barW / 2, H - h, barW, h);
     }
     ctx.globalAlpha = 1;
   }
-
-  var barW = 6;
 
   function frame() {
     t += 0.033;
