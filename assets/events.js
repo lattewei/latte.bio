@@ -11,14 +11,6 @@
     return (window.EVENTS || []).slice();
   }
 
-  function plainDescription(item) {
-    var text = item.description || "";
-    if (item.descriptionLink && item.descriptionLink.text) {
-      text += item.descriptionLink.text;
-    }
-    return text;
-  }
-
   function formatDescription(item) {
     var html = item.description ? escapeHtml(item.description) : "";
     if (item.descriptionLink && item.descriptionLink.text && item.descriptionLink.href) {
@@ -30,32 +22,6 @@
         "</a>";
     }
     return html;
-  }
-
-  function thumb(item) {
-    var label = escapeHtml(item.title || "Event");
-    var desc = plainDescription(item);
-    if (desc) label += " — " + escapeHtml(desc);
-    var inner = item.image
-      ? '<img src="' +
-        escapeHtml(item.image) +
-        '" alt="" loading="lazy" decoding="async" width="56" height="56" />'
-      : '<span class="event-thumb-fallback" aria-hidden="true"></span>';
-    var cls = ' class="event-thumb"';
-    if (item.href) {
-      return (
-        '<a' +
-        cls +
-        ' href="' +
-        escapeHtml(item.href) +
-        '" target="_blank" rel="noopener noreferrer" aria-label="' +
-        label +
-        '">' +
-        inner +
-        "</a>"
-      );
-    }
-    return '<span' + cls + ' aria-label="' + label + '">' + inner + "</span>";
   }
 
   function timeEl(item) {
