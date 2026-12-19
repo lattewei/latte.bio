@@ -149,6 +149,15 @@ button {
   scroll-margin-top: 1rem;
 }
 
+/* Dot-matrix wordmark banner. */
+.wordmark {
+  display: block;
+  width: 100%;
+  height: clamp(7.5rem, 24vw, 13rem);
+  margin: 0 0 0.5rem;
+  color: var(--color-fg);
+}
+
 /* Top bar: name left, links right — Zinedine-style rhythm. */
 .site-header {
   margin: 0 0 5.5rem;
