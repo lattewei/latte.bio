@@ -34,15 +34,15 @@
     off.width = W;
     off.height = H;
     var octx = off.getContext("2d");
-    var size = Math.min(H * 0.82, W / (word.length * 0.74));
-    octx.font = "600 " + size + "px Inter, system-ui, sans-serif";
+    var size = Math.min(H * 0.86, W / (word.length * 0.62));
+    octx.font = "700 " + size + "px Inter, system-ui, sans-serif";
     octx.textAlign = "center";
     octx.textBaseline = "middle";
     octx.fillStyle = "#000";
     octx.fillText(word, W / 2, H / 2 + size * 0.04);
 
     var data = octx.getImageData(0, 0, W, H).data;
-    var gap = Math.max(5, Math.round(size / 13));
+    var gap = Math.max(4, Math.round(size / 22));
     lastGap = gap;
     dots = [];
     links = [];
@@ -54,7 +54,7 @@
           dots.push({
             x: x + gap / 2,
             y: y + gap / 2,
-            r: gap * (0.14 + Math.random() * 0.12),
+            r: gap * (0.2 + Math.random() * 0.12),
             phase: Math.random() * Math.PI * 2,
             speed: 0.6 + Math.random() * 1.2,
             glyph: Math.random() < 0.16 ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : null,
@@ -89,7 +89,7 @@
       var b = dots[links[l][1]];
       var midX = (a.x + b.x) / 2;
       var wave = Math.exp(-((midX - sweepX) * (midX - sweepX)) / (2 * sigma * sigma));
-      ctx.globalAlpha = 0.07 + wave * 0.22;
+      ctx.globalAlpha = 0.1 + wave * 0.25;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -112,8 +112,8 @@
       var wave2 = Math.exp(-((d.x - sweepX) * (d.x - sweepX)) / (2 * sigma * sigma));
       var px = d.x + (dx / dist) * push;
       var py = d.y + (dy / dist) * push;
-      var pulse = reduce ? 1 : 0.75 + 0.25 * Math.sin(t * d.speed + d.phase);
-      var a2 = Math.min(1, (0.4 + 0.35 * pulse) + glow * 0.6 + wave2 * 0.35);
+      var pulse = reduce ? 1 : 0.85 + 0.15 * Math.sin(t * d.speed + d.phase);
+      var a2 = Math.min(1, (0.72 + 0.28 * pulse) + glow * 0.6 + wave2 * 0.3);
       ctx.globalAlpha = a2;
       if (d.glyph && !reduce) {
         ctx.font = Math.round(dotGapSize() * 1.05) + "px ui-monospace, monospace";
