@@ -599,7 +599,11 @@ a.event-thumb:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.link-accent,
+.link-accent {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
 .link-fg {
   color: var(--color-fg);
   font-weight: 600;
