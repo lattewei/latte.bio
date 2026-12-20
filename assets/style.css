@@ -448,6 +448,10 @@ a.event-thumb:focus-visible {
   gap: 1.4rem;
 }
 
+.portfolio-projects li:first-child {
+  margin-bottom: 0.9rem;
+}
+
 .portfolio-projects li {
   display: flex;
   align-items: flex-start;
