@@ -478,7 +478,7 @@ a.event-thumb:focus-visible {
   letter-spacing: -0.022em;
 }
 
-.portfolio-projects li:first-child > div > p:first-of-type {
+.portfolio-projects li > div > p:first-of-type {
   font-weight: 600;
   color: var(--color-fg);
 }
