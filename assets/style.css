@@ -605,6 +605,7 @@ a.event-thumb:focus-visible {
 }
 
 .inline-logo {
+  display: inline-block;
   width: 0.85em;
   height: 0.85em;
   border-radius: 50%;
