@@ -1,3 +1,5 @@
+// Bottom-of-page shore: animated ASCII sea.
+// ?t=N freezes a single frame at simulated time N seconds (for screenshots).
 (() => {
   const root = document.querySelector(".shore");
   if (!root) return;
@@ -5,10 +7,17 @@
   if (!pre) return;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const RAMP = " .:-=+*#%@";
   const FRAME_MS = 70;
   const TAU = Math.PI * 2;
   const WAVE_T = 1 / 9;
   const GLINT_T = 1 / 8;
+  // Layers are tuned for a 6:1 width:height sea; amplitudes are corrected
+  // against the measured cell aspect so waves keep their shape on any viewport.
+  const DESIGN_ASPECT = 6;
+
+  const seekParam = new URLSearchParams(location.search).get("t");
+  const seek = seekParam !== null && Number.isFinite(Number(seekParam)) ? Number(seekParam) : null;
 
   // Swell crests, far (top) to near (bottom). k/k2 are cycles per width.
   const CRESTS = [
@@ -22,15 +31,16 @@
 
   // Fainter ripples between the crests.
   const RIPPLES = [
-    { base: 0.2, amp: 0.009, k: 2.51, sp: 1.0, ph: 0.8, k2: 7.8, sp2: 1.6, ph2: 2.0 },
-    { base: 0.29, amp: 0.013, k: 2.13, sp: 1.1, ph: 2.4, k2: 6.8, sp2: 1.8, ph2: 0.3 },
-    { base: 0.4, amp: 0.019, k: 1.84, sp: 1.2, ph: 1.1, k2: 5.85, sp2: 2.0, ph2: 1.5 },
-    { base: 0.535, amp: 0.028, k: 1.54, sp: 1.3, ph: 2.8, k2: 4.9, sp2: 2.2, ph2: 2.9 },
-    { base: 0.705, amp: 0.04, k: 1.24, sp: 1.4, ph: 0.4, k2: 3.9, sp2: 2.4, ph2: 0.9 },
+    { base: 0.2, amp: 0.009, k: 2.51, sp: 1.0, ph: 0.8, k2: 7.8, sp2: 1.6, ph2: 2.0, dim: 0.32 },
+    { base: 0.29, amp: 0.013, k: 2.13, sp: 1.1, ph: 2.4, k2: 6.8, sp2: 1.8, ph2: 0.3, dim: 0.4 },
+    { base: 0.4, amp: 0.019, k: 1.84, sp: 1.2, ph: 1.1, k2: 5.85, sp2: 2.0, ph2: 1.5, dim: 0.5 },
+    { base: 0.535, amp: 0.028, k: 1.54, sp: 1.3, ph: 2.8, k2: 4.9, sp2: 2.2, ph2: 2.9, dim: 0.62 },
+    { base: 0.705, amp: 0.04, k: 1.24, sp: 1.4, ph: 0.4, k2: 3.9, sp2: 2.4, ph2: 0.9, dim: 0.76 },
   ];
 
   let cols = 0;
   let rows = 0;
+  let ampScale = 1;
   let probe = null;
   let grid = [];
   let ready = false;
@@ -38,7 +48,7 @@
   let raf = 0;
   let lastNow = 0;
   let lastDraw = 0;
-  let simTime = 14;
+  let simTime = seek !== null ? seek : 14;
 
   function measure() {
     const style = getComputedStyle(pre);
@@ -58,18 +68,25 @@
     probe.style.letterSpacing = style.letterSpacing;
     const fontSize = parseFloat(style.fontSize) || 12;
     const cw = probe.getBoundingClientRect().width / 64 || fontSize * 0.6;
-    const lh = parseFloat(style.lineHeight) || fontSize * 1.1;
+    const lh = parseFloat(style.lineHeight) || fontSize;
     cols = Math.max(1, Math.floor(root.clientWidth / cw));
     rows = Math.max(1, Math.floor(root.clientHeight / lh));
+    const aspect = (cols * cw) / (rows * lh);
+    ampScale = Math.max(0.55, Math.min(1.6, aspect / DESIGN_ASPECT));
     if (grid.length !== rows || (grid[0] && grid[0].length !== cols)) {
       grid = Array.from({ length: rows }, () => new Array(cols).fill(" "));
     }
-    for (let r = 0; r < rows; r++) {
-      grid[r].fill(" ");
-    }
+    for (let r = 0; r < rows; r++) grid[r].fill(" ");
+  }
+
+  function glyph(lum) {
+    if (lum <= 0.02) return " ";
+    const idx = Math.floor(lum * (RAMP.length - 1) + 0.5);
+    return RAMP[Math.min(RAMP.length - 1, Math.max(0, idx))];
   }
 
   function plot(y, col, ch) {
+    if (ch === " ") return;
     const r = Math.round(y * (rows - 1));
     if (r >= 0 && r < rows) grid[r][col] = ch;
   }
@@ -77,28 +94,22 @@
   function drawRipple(layer, col, u, time) {
     const y =
       layer.base +
-      layer.amp * Math.sin(TAU * (layer.k * u + layer.sp * time * WAVE_T) + layer.ph);
-    const mod =
-      0.5 + 0.5 * Math.sin(TAU * (layer.k2 * u - layer.sp2 * time * GLINT_T) + layer.ph2);
-    if (mod < 0.48) return;
-    plot(y, col, mod > 0.86 ? "-" : mod > 0.68 ? ":" : ".");
+      layer.amp * ampScale * Math.sin(TAU * (layer.k * u + layer.sp * time * WAVE_T) + layer.ph);
+    const g = 0.5 + 0.5 * Math.sin(TAU * (layer.k2 * u - layer.sp2 * time * GLINT_T) + layer.ph2);
+    const lum = layer.dim * 0.38 * Math.pow(g, 2.4);
+    plot(y, col, glyph(lum));
   }
 
   function drawCrest(layer, col, u, time) {
+    const swell = Math.sin(TAU * (layer.k * u + layer.sp * time * WAVE_T) + layer.ph);
     const wave =
-      Math.sin(TAU * (layer.k * u + layer.sp * time * WAVE_T) + layer.ph) +
+      swell +
       0.35 * Math.sin(TAU * (layer.k * 2.13 * u - layer.sp * 0.52 * time * WAVE_T) + layer.ph * 1.7);
-    const y = layer.base + layer.amp * wave;
-    const mod =
-      0.5 + 0.5 * Math.sin(TAU * (layer.k2 * u - layer.sp2 * time * GLINT_T) + layer.ph2);
-    const v = ((mod - 0.24) / 0.76) * layer.dim;
-    if (v <= 0) return;
-    let ch;
-    if (v < 0.14) ch = ".";
-    else if (v < 0.34) ch = "-";
-    else if (v < 0.58) ch = "~";
-    else ch = "=";
-    plot(y, col, ch);
+    const y = layer.base + layer.amp * ampScale * wave;
+    const g = 0.5 + 0.5 * Math.sin(TAU * (layer.k2 * u - layer.sp2 * time * GLINT_T) + layer.ph2);
+    const peak = Math.max(0, wave / 1.35);
+    const lum = layer.dim * (0.72 * Math.pow(g, 1.5) + 0.34 * peak);
+    plot(y, col, glyph(lum));
   }
 
   function render(time) {
@@ -132,6 +143,7 @@
   }
 
   function setAnimating() {
+    if (seek !== null) return;
     const should = ready && visible && !reduced.matches;
     if (should && !raf) {
       lastNow = performance.now();
@@ -156,7 +168,7 @@
 
   reduced.addEventListener?.("change", setAnimating);
 
-  if ("IntersectionObserver" in window) {
+  if (seek === null && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
         visible = entries[0].isIntersecting;
@@ -186,6 +198,13 @@
 
   refresh();
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(refresh);
+    document.fonts.ready.then(() => {
+      if (seek !== null) {
+        measure();
+        render(seek);
+      } else {
+        refresh();
+      }
+    });
   }
 })();
