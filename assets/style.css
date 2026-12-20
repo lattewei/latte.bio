@@ -1205,7 +1205,7 @@ body:has(.shore) .wrap {
   display: none;
   position: relative;
   flex: none;
-  height: clamp(10rem, 17vw, 14rem);
+  height: clamp(11rem, 18vw, 15rem);
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -1222,13 +1222,13 @@ body:has(.shore) .wrap {
   overflow: hidden;
   color: color-mix(in srgb, var(--color-accent) 32%, var(--color-muted));
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: clamp(0.58rem, 0.8vw, 0.72rem);
+  font-size: clamp(0.5rem, 0.66vw, 0.6rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
   font-variant-ligatures: none;
   white-space: pre;
-  opacity: 0.64;
+  opacity: 0.72;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
 }
