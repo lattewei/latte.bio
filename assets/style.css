@@ -733,13 +733,13 @@ a.event-thumb:focus-visible {
 /* Fan of 3 photos (9:16) above the hovered word: left / up / right. */
 .fan {
   position: absolute;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 4px);
   left: 50%;
   z-index: 10;
   display: none;
   width: 15rem;
   height: 17rem;
-  pointer-events: auto;
+  pointer-events: none;
   opacity: 0;
   translate: -50% 6px;
   scale: 0.95;
