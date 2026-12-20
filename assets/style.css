@@ -416,12 +416,12 @@ a.event-thumb:focus-visible {
 
 .section-heading {
   font-family: var(--font-display);
-  font-size: var(--font-size-lg);
+  font-size: 1rem;
   font-weight: 600;
   line-height: var(--line-height-lg);
   letter-spacing: -0.028em;
   color: var(--color-fg-soft);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 @media (min-width: 48rem) {
