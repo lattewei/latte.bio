@@ -730,15 +730,15 @@ a.event-thumb:focus-visible {
   box-shadow: 0 -1px 0 var(--color-border);
 }
 
-/* Fan of 3 photos (16:9) above the hovered word: left / up / right. */
+/* Fan of 3 photos (9:16) above the hovered word: left / up / right. */
 .fan {
   position: absolute;
   bottom: calc(100% + 10px);
   left: 50%;
   z-index: 10;
   display: none;
-  width: 19rem;
-  height: 11rem;
+  width: 15rem;
+  height: 17rem;
   pointer-events: none;
   opacity: 0;
   translate: -50% 6px;
@@ -768,8 +768,8 @@ a.event-thumb:focus-visible {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 62%;
-  aspect-ratio: 16 / 9;
+  width: 52%;
+  aspect-ratio: 9 / 16;
   object-fit: cover;
   border-radius: 8px;
   border: 1px solid var(--color-border);
