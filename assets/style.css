@@ -454,7 +454,7 @@ a.event-thumb:focus-visible {
   overflow: hidden;
   border-radius: 0.5rem;
   background: color-mix(in srgb, var(--color-fg) 6%, var(--color-bg));
-  border: 1px solid var(--color-border);
+  border: 0;
 }
 
 .site-logo {
