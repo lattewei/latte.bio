@@ -478,6 +478,10 @@ a.event-thumb:focus-visible {
   letter-spacing: -0.022em;
 }
 
+.portfolio-projects li:first-child h3 {
+  font-weight: 700;
+}
+
 .portfolio-link {
   color: var(--color-accent);
   text-decoration: underline;
