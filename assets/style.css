@@ -768,25 +768,37 @@ a.event-thumb:focus-visible {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 52%;
+  width: 46%;
   aspect-ratio: 9 / 16;
   object-fit: cover;
   border-radius: 8px;
   border: 1px solid var(--color-border);
   box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+  transition: transform var(--motion-hover), z-index 0s;
 }
 
 .fan img:nth-child(1) {
-  transform: translate(-92%, -50%) rotate(-9deg);
+  transform: translate(-104%, -50%) rotate(-10deg);
 }
 
 .fan img:nth-child(2) {
   z-index: 2;
-  transform: translate(-50%, -64%);
+  transform: translate(-50%, -68%);
 }
 
 .fan img:nth-child(3) {
-  transform: translate(-8%, -50%) rotate(9deg);
+  transform: translate(4%, -50%) rotate(10deg);
+}
+
+@media (hover: hover) {
+  .fan:hover img {
+    pointer-events: auto;
+  }
+
+  .fan img:hover {
+    z-index: 5;
+    transform: translate(-50%, -58%) rotate(0deg) scale(1.06);
+  }
 }
 
 .hover-preview-toolbar {
