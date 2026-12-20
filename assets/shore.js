@@ -91,37 +91,62 @@
     if (r >= 0 && r < rows) grid[r][col] = ch;
   }
 
+  function glintPair(layer, u, time) {
+    const a =
+      0.5 + 0.5 * Math.sin(TAU * (layer.k2 * u - layer.sp2 * time * GLINT_T) + layer.ph2);
+    const b =
+      0.5 +
+      0.5 *
+        Math.sin(
+          TAU * ((layer.k2 * 1.87 + 0.6) * u + layer.sp2 * 1.31 * time * GLINT_T) +
+            layer.ph2 * 2.3 +
+            1.1
+        );
+    return [a, b];
+  }
+
   function drawRipple(layer, col, u, time) {
-    const y =
-      layer.base +
-      layer.amp * ampScale * Math.sin(TAU * (layer.k * u + layer.sp * time * WAVE_T) + layer.ph);
-    const g = 0.5 + 0.5 * Math.sin(TAU * (layer.k2 * u - layer.sp2 * time * GLINT_T) + layer.ph2);
-    const lum = layer.dim * 0.38 * Math.pow(g, 2.4);
+    const phase = TAU * (layer.k * u + layer.sp * time * WAVE_T) + layer.ph;
+    const ampMod = 1 + 0.14 * Math.sin(phase * 0.47 + 0.6);
+    const y = layer.base + layer.amp * ampScale * ampMod * Math.sin(phase);
+    const [a, b] = glintPair(layer, u, time);
+    const g = Math.pow(a, 1.5) * (0.45 + 0.55 * b) + 0.12 * Math.pow(b, 2);
+    const lum = layer.dim * 0.48 * Math.pow(Math.min(1, g), 2);
     plot(y, col, glyph(lum));
   }
 
   function drawCrest(layer, col, u, time) {
-    const swell = Math.sin(TAU * (layer.k * u + layer.sp * time * WAVE_T) + layer.ph);
+    const phase = TAU * (layer.k * u + layer.sp * time * WAVE_T) + layer.ph;
+    const swell = Math.sin(phase);
     const wave =
       swell +
-      0.35 * Math.sin(TAU * (layer.k * 2.13 * u - layer.sp * 0.52 * time * WAVE_T) + layer.ph * 1.7);
-    const y = layer.base + layer.amp * ampScale * wave;
-    const g = 0.5 + 0.5 * Math.sin(TAU * (layer.k2 * u - layer.sp2 * time * GLINT_T) + layer.ph2);
+      0.35 *
+        Math.sin(TAU * (layer.k * 2.13 * u - layer.sp * 0.52 * time * WAVE_T) + layer.ph * 1.7);
+    const ampMod = 1 + 0.16 * Math.sin(phase * 0.53 + layer.ph * 1.3);
+    const y = layer.base + layer.amp * ampScale * ampMod * wave;
+    const [a, b] = glintPair(layer, u, time);
+    const g = Math.pow(a, 1.45) * (0.42 + 0.58 * b) + 0.1 * Math.pow(b, 2.5);
     const peak = Math.max(0, wave / 1.35);
-    const lum = layer.dim * (0.72 * Math.pow(g, 1.5) + 0.34 * peak);
-    plot(y, col, glyph(lum));
+    const lum = layer.dim * Math.min(1, 0.78 * Math.min(1, g) + 0.3 * peak);
+    const ch = glyph(lum);
+    if (ch === " ") return;
+    const r = Math.round(y * (rows - 1));
+    if (r < 0 || r >= rows) return;
+    grid[r][col] = ch;
+    if (lum > 0.56 && r + 1 < rows) {
+      const under = glyph(lum * 0.42);
+      if (under !== " ") grid[r + 1][col] = under;
+    }
   }
 
   function render(time) {
     if (cols < 1 || rows < 1) return;
     for (let r = 0; r < rows; r++) grid[r].fill(" ");
-    for (let c = 0; c < cols; c++) {
-      const u = c / cols;
-      for (let i = 0; i < RIPPLES.length; i++) drawRipple(RIPPLES[i], c, u, time);
+    for (let i = 0; i < RIPPLES.length; i++) {
+      for (let c = 0; c < cols; c++) drawRipple(RIPPLES[i], c, c / cols, time);
     }
-    for (let c = 0; c < cols; c++) {
-      const u = c / cols;
-      for (let i = 0; i < CRESTS.length; i++) drawCrest(CRESTS[i], c, u, time);
+    for (let i = 0; i < CRESTS.length; i++) {
+      for (let c = 0; c < cols; c++) drawCrest(CRESTS[i], c, c / cols, time);
     }
     const lines = new Array(rows);
     for (let r = 0; r < rows; r++) lines[r] = grid[r].join("").replace(/\s+$/, "");
