@@ -712,17 +712,50 @@ a.event-thumb:focus-visible {
   box-shadow: 0 -1px 0 var(--color-border);
 }
 
-/* Compact logo variant of the hover preview card. */
+/* Compact logo variant: inline, left of the text, expands on hover. */
+.hover-preview:has(.is-logo) {
+  display: inline-flex;
+  align-items: center;
+}
+
 .hover-preview-card.is-logo {
-  width: 11rem;
-  bottom: calc(100% + 8px);
+  order: -1;
+  position: static;
+  bottom: auto;
+  left: auto;
+  translate: none;
+  scale: none;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  width: 0;
+  opacity: 0;
+  margin-right: 0;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--color-fg) 6%, var(--color-bg));
+  box-shadow: none;
+  transition:
+    width var(--motion-hover),
+    margin-right var(--motion-hover),
+    opacity var(--motion-hover);
+}
+
+.hover-preview:hover .hover-preview-card.is-logo,
+.hover-preview:focus-visible .hover-preview-card.is-logo {
+  width: 1.9rem;
+  margin-right: 0.4rem;
+  opacity: 1;
+  translate: none;
+  scale: none;
 }
 
 .hover-preview-card.is-logo img {
   aspect-ratio: auto;
   object-fit: contain;
-  padding: 1.4rem;
-  height: auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.2rem;
   box-shadow: none;
 }
 
