@@ -716,58 +716,6 @@ a.event-thumb:focus-visible {
   box-shadow: 0 -1px 0 var(--color-border);
 }
 
-/* Compact logo variant: inline, left of the text, expands on hover.
-   Fixed height so it never changes the line box (lines stay aligned). */
-.hover-preview:has(.is-logo) {
-  display: inline-flex;
-  align-items: center;
-  height: 1.55em;
-  vertical-align: baseline;
-}
-
-.hover-preview-card.is-logo {
-  order: -1;
-  position: static;
-  bottom: auto;
-  left: auto;
-  translate: none;
-  scale: none;
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-  height: 1.5rem;
-  width: 0;
-  opacity: 0;
-  margin-right: 0;
-  overflow: hidden;
-  border-radius: 0.4rem;
-  background: color-mix(in srgb, var(--color-fg) 6%, var(--color-bg));
-  box-shadow: none;
-  transition:
-    width var(--motion-hover),
-    margin-right var(--motion-hover),
-    opacity var(--motion-hover);
-}
-
-.hover-preview:hover .hover-preview-card.is-logo,
-.hover-preview:focus-visible .hover-preview-card.is-logo {
-  width: 1.9rem;
-  height: 1.5rem;
-  margin-right: 0.4rem;
-  opacity: 1;
-  translate: none;
-  scale: none;
-}
-
-.hover-preview-card.is-logo img {
-  aspect-ratio: auto;
-  object-fit: contain;
-  width: 1.2rem;
-  height: 1.2rem;
-  padding: 0.15rem;
-  box-shadow: none;
-}
-
 .hover-preview-toolbar {
   display: flex;
   align-items: center;
