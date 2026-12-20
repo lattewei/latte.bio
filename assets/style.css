@@ -712,6 +712,20 @@ a.event-thumb:focus-visible {
   box-shadow: 0 -1px 0 var(--color-border);
 }
 
+/* Compact logo variant of the hover preview card. */
+.hover-preview-card.is-logo {
+  width: 11rem;
+  bottom: calc(100% + 8px);
+}
+
+.hover-preview-card.is-logo img {
+  aspect-ratio: auto;
+  object-fit: contain;
+  padding: 1.4rem;
+  height: auto;
+  box-shadow: none;
+}
+
 .hover-preview-toolbar {
   display: flex;
   align-items: center;
