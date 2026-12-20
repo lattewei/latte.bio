@@ -613,6 +613,10 @@ a.event-thumb:focus-visible {
   margin-right: 0.28em;
 }
 
+.bio .link-accent {
+  white-space: nowrap;
+}
+
 .link-fg {
   color: var(--color-fg);
   font-weight: 600;
