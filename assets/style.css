@@ -14,14 +14,6 @@
   src: url("fonts/inter-600.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url("fonts/jetbrains-400.woff2") format("woff2");
-}
-
 :root {
   --font-sans: Inter, system-ui, sans-serif;
   --font-display: Inter, system-ui, sans-serif;
@@ -1192,47 +1184,4 @@ body.lightbox-open {
     font-size: 1rem;
     line-height: 2;
   }
-}
-
-/* Bottom-of-page shoreline: subtle animated ASCII sea. */
-body:has(.shore) .wrap {
-  padding-bottom: 2.25rem;
-}
-
-@media (min-width: 48rem) {
-  body:has(.shore) .wrap {
-    padding-bottom: 3.5rem;
-  }
-}
-
-.shore {
-  display: none;
-  position: relative;
-  flex: none;
-  height: clamp(10rem, 17vw, 14rem);
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-}
-
-.shore.is-ready {
-  display: block;
-}
-
-.shore-ascii {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  overflow: hidden;
-  color: color-mix(in srgb, var(--color-accent) 32%, var(--color-muted));
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: clamp(0.58rem, 0.8vw, 0.72rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
-  font-variant-ligatures: none;
-  white-space: pre;
-  opacity: 0.64;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
 }
