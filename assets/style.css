@@ -750,6 +750,21 @@ a.event-thumb:focus-visible {
     scale 0.18s var(--motion-ease-out);
 }
 
+/* invisible bridge so the fan stays open when moving from word to photos */
+.fan::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  pointer-events: auto;
+}
+
+.fan img {
+  pointer-events: auto;
+}
+
 @media (hover: hover) {
   .fan {
     display: block;
