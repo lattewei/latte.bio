@@ -502,6 +502,11 @@ a.event-thumb:focus-visible {
   color: var(--color-fg-soft);
 }
 
+.project-lore {
+  color: var(--color-muted);
+  font-size: var(--font-size-xs);
+}
+
 .entry {
   padding-bottom: 2rem;
   border-bottom: 1px solid var(--color-border);
