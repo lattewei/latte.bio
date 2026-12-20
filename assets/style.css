@@ -730,6 +730,65 @@ a.event-thumb:focus-visible {
   box-shadow: 0 -1px 0 var(--color-border);
 }
 
+/* Fan of 3 photos (16:9) above the hovered word: left / up / right. */
+.fan {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 10;
+  display: none;
+  width: 19rem;
+  height: 11rem;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 6px;
+  scale: 0.95;
+  transform-origin: bottom center;
+  transition:
+    opacity 0.18s var(--motion-ease-out),
+    translate 0.18s var(--motion-ease-out),
+    scale 0.18s var(--motion-ease-out);
+}
+
+@media (hover: hover) {
+  .fan {
+    display: block;
+  }
+}
+
+.hover-preview:hover .fan,
+.hover-preview:focus-visible .fan {
+  opacity: 1;
+  translate: -50% 0;
+  scale: 1;
+  transition-delay: 60ms;
+}
+
+.fan img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 62%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+.fan img:nth-child(1) {
+  transform: translate(-92%, -50%) rotate(-9deg);
+}
+
+.fan img:nth-child(2) {
+  z-index: 2;
+  transform: translate(-50%, -64%);
+}
+
+.fan img:nth-child(3) {
+  transform: translate(-8%, -50%) rotate(9deg);
+}
+
 .hover-preview-toolbar {
   display: flex;
   align-items: center;
