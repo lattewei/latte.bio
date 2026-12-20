@@ -605,12 +605,12 @@ a.event-thumb:focus-visible {
 }
 
 .inline-logo {
-  width: 1em;
-  height: 1em;
+  width: 0.85em;
+  height: 0.85em;
   border-radius: 50%;
   object-fit: cover;
-  vertical-align: -0.14em;
-  margin-right: 0.3em;
+  vertical-align: -0.08em;
+  margin-right: 0.28em;
 }
 
 .link-fg {
