@@ -604,6 +604,15 @@ a.event-thumb:focus-visible {
   font-weight: 600;
 }
 
+.inline-logo {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: -0.14em;
+  margin-right: 0.3em;
+}
+
 .link-fg {
   color: var(--color-fg);
   font-weight: 600;
