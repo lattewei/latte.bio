@@ -930,7 +930,7 @@ a.event-thumb:focus-visible {
 
 ::selection {
   color: var(--color-bg);
-  background: var(--color-fg);
+  background: var(--color-accent);
 }
 
 @keyframes reveal-in {
