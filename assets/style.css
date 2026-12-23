@@ -1196,30 +1196,3 @@ body.lightbox-open {
     line-height: 2;
   }
 }
-
-/* Click plop: tiny cartoon burst of white strokes that shoot out and fall. */
-.plop {
-  position: fixed;
-  z-index: 70;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  user-select: none;
-}
-
-.plop-streak {
-  position: absolute;
-  top: -1px;
-  height: 2px;
-  border-radius: 999rem;
-  background: var(--color-fg);
-  pointer-events: none;
-  transform-origin: center;
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .plop {
-    display: none;
-  }
-}
