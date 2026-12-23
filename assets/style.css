@@ -672,6 +672,17 @@ a.event-thumb:focus-visible {
   margin-bottom: 1rem;
 }
 
+.project-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.project-header .page-title {
+  margin-bottom: 0;
+}
+
 .page-body {
   color: var(--color-fg-soft);
 }
