@@ -1,8 +1,9 @@
-// Click plop: subtle ripple and synthesized water-drop sound on empty space.
+// Click plop: tiny cartoon burst of white strokes on empty space, with a soft plop sound.
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const NON_EMPTY =
     "a, button, input, textarea, select, option, label, summary, img, video, audio, canvas, iframe, [role='button'], [role='link'], [contenteditable='true']";
+  const TAU = Math.PI * 2;
   let audioCtx = null;
 
   function playPlop() {
@@ -55,10 +56,80 @@
     plop.setAttribute("aria-hidden", "true");
     plop.style.left = x + "px";
     plop.style.top = y + "px";
-    plop.innerHTML =
-      '<span class="plop-ring"></span><span class="plop-ring plop-ring--late"></span><span class="plop-core"></span>';
+
+    const count = 9 + Math.floor(Math.random() * 3);
+    const baseAngle = Math.random() * TAU;
+    const particles = [];
+
+    for (let i = 0; i < count; i += 1) {
+      const streak = document.createElement("i");
+      streak.className = "plop-streak";
+
+      const angle = baseAngle + (i / count) * TAU + (Math.random() - 0.5) * 0.5;
+      const speed = 100 + Math.random() * 80;
+      const length = 5 + Math.random() * 3;
+      streak.style.width = length.toFixed(1) + "px";
+      streak.style.left = (-length / 2).toFixed(1) + "px";
+      streak.style.opacity = "0.9";
+      streak.style.transform = `translate(0px, 0px) rotate(${angle.toFixed(2)}rad)`;
+      plop.appendChild(streak);
+
+      particles.push({
+        el: streak,
+        x: 0,
+        y: 0,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 20,
+        duration: 0.45 + Math.random() * 0.18,
+        age: 0,
+      });
+    }
+
     document.body.appendChild(plop);
-    window.setTimeout(() => plop.remove(), 760);
+    const removeTimer = window.setTimeout(() => plop.remove(), 900);
+
+    let last = performance.now();
+    function frame(now) {
+      if (!plop.isConnected) {
+        window.clearTimeout(removeTimer);
+        return;
+      }
+
+      const dt = Math.min(0.032, (now - last) / 1000);
+      last = now;
+      const drag = Math.exp(-3.4 * dt);
+      let alive = false;
+
+      for (const p of particles) {
+        p.age += dt;
+        if (p.age >= p.duration) {
+          if (p.el.style.opacity !== "0") p.el.style.opacity = "0";
+          continue;
+        }
+
+        alive = true;
+        p.vx *= drag;
+        p.vy = p.vy * drag + 560 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+
+        const progress = p.age / p.duration;
+        const opacity = progress < 0.5 ? 0.9 : Math.max(0, 0.9 * (1 - (progress - 0.5) / 0.5));
+        const angle = Math.atan2(p.vy, p.vx);
+        p.el.style.opacity = opacity.toFixed(2);
+        p.el.style.transform =
+          `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${angle.toFixed(2)}rad)`;
+      }
+
+      if (alive) {
+        window.requestAnimationFrame(frame);
+      } else {
+        window.clearTimeout(removeTimer);
+        plop.remove();
+      }
+    }
+
+    window.requestAnimationFrame(frame);
   }
 
   document.addEventListener("click", (event) => {

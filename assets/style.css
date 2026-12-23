@@ -1197,7 +1197,7 @@ body.lightbox-open {
   }
 }
 
-/* Click plop: subtle ripple and core dot on empty space. */
+/* Click plop: tiny cartoon burst of white strokes that shoot out and fall. */
 .plop {
   position: fixed;
   z-index: 70;
@@ -1207,65 +1207,15 @@ body.lightbox-open {
   user-select: none;
 }
 
-.plop-ring,
-.plop-core {
+.plop-streak {
   position: absolute;
+  top: -1px;
+  height: 2px;
   border-radius: 999rem;
+  background: var(--color-fg);
   pointer-events: none;
-}
-
-.plop-ring {
-  left: -0.55rem;
-  top: -0.55rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--color-accent) 72%, var(--color-fg));
-  opacity: 0;
-  animation: plop-ring 0.62s var(--motion-ease-out) forwards;
-}
-
-.plop-ring--late {
-  border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
-  animation-delay: 0.08s;
-}
-
-.plop-core {
-  left: -0.21rem;
-  top: -0.21rem;
-  width: 0.42rem;
-  height: 0.42rem;
-  background: color-mix(in srgb, var(--color-accent) 78%, var(--color-fg));
-  opacity: 0;
-  animation: plop-core 0.38s var(--motion-ease-out) forwards;
-}
-
-@keyframes plop-ring {
-  0% {
-    opacity: 0.85;
-    transform: scale(0.25);
-  }
-  55% {
-    opacity: 0.42;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.15);
-  }
-}
-
-@keyframes plop-core {
-  0% {
-    opacity: 0;
-    transform: scale(0.45);
-  }
-  28% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.55);
-  }
+  transform-origin: center;
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
