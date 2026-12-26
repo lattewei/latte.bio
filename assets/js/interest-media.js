@@ -19,7 +19,7 @@
       img.onerror = function () {
         remaining -= 1;
       };
-      img.src = "../assets/interests/" + name + "/image" + n + "." + ext;
+      img.src = "../assets/images/interests/" + name + "/image" + n + "." + ext;
     });
   }
 

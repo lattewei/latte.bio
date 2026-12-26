@@ -3,7 +3,7 @@
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url("fonts/inter-400.woff2") format("woff2");
+  src: url("../fonts/inter-400.woff2") format("woff2");
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: normal;
   font-display: swap;
   font-weight: 600;
-  src: url("fonts/inter-600.woff2") format("woff2");
+  src: url("../fonts/inter-600.woff2") format("woff2");
 }
 
 :root {
@@ -957,7 +957,7 @@ a.event-thumb:focus-visible {
   }
 }
 
-/* Reveal runs once per browser session (html.reveal set by assets/reveal.js). */
+/* Reveal runs once per browser session (html.reveal set by assets/js/reveal.js). */
 @media (prefers-reduced-motion: no-preference) {
   html.reveal .wrap main > *:not(.page-media) {
     animation: reveal-in 0.5s var(--motion-ease-out) both;
