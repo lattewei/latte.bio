@@ -20,6 +20,7 @@
   --font-mono: Inter, system-ui, sans-serif;
   /* Theme: full black. */
   --color-bg: #000000;
+  --color-surface: #000000;
   --color-fg: #f4f4f5;
   --color-fg-soft: #e4e4e7;
   --color-muted: #a1a1aa;

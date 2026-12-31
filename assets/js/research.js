@@ -353,6 +353,11 @@
 
   /* Page regions. */
 
+  var NOTE_ICON =
+    '<span class="sidebar-icon" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>' +
+    "</span>";
+
   function renderSidebarNotes(notes) {
     var list = document.getElementById("sidebar-notes");
     list.innerHTML = notes
@@ -363,13 +368,15 @@
           '" href="?article=' +
           encodeURIComponent(note.slug) +
           '">' +
+          NOTE_ICON +
+          '<span class="sidebar-note-text">' +
           '<span class="sidebar-note-title">' +
           escapeHtml(note.title) +
           "</span>" +
           (note.dateShort
             ? '<span class="sidebar-note-date">' + escapeHtml(note.dateShort) + "</span>"
             : "") +
-          "</a></li>"
+          "</span></a></li>"
         );
       })
       .join("");
