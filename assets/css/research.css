@@ -183,15 +183,11 @@ body.sidebar-open {
   margin-bottom: 1.85rem;
 }
 
-.sidebar-profile {
-  min-width: 0;
-}
-
 .sidebar-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  border-radius: 0.7rem;
+  gap: 0.4rem;
+  border-radius: var(--radius);
   color: var(--color-fg);
 }
 
@@ -200,69 +196,24 @@ body.sidebar-open {
   outline-offset: 3px;
 }
 
-.sidebar-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-fg) 7%, var(--color-surface));
-  box-shadow: 0 0 0 1px var(--color-border);
-  transition:
-    background var(--motion-hover),
-    box-shadow var(--motion-hover);
-}
-
-.sidebar-avatar img {
-  display: block;
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
-.sidebar-brand:hover .sidebar-avatar,
-.sidebar-brand:focus-visible .sidebar-avatar {
-  background: color-mix(in srgb, var(--color-fg) 10%, var(--color-surface));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
-}
-
-.sidebar-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  min-width: 0;
-}
-
-.sidebar-brand .site-title {
-  font-size: 1.05rem;
-}
-
-.sidebar-brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.75rem;
-  line-height: 1.3;
-  color: var(--color-muted);
-  transition: color var(--motion-hover);
-}
-
 .sidebar-back {
   display: inline-block;
-  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-size: 1.05rem;
   line-height: 1;
-  transition: transform var(--motion-hover);
-}
-
-.sidebar-brand:hover .sidebar-brand-link,
-.sidebar-brand:focus-visible .sidebar-brand-link {
-  color: var(--color-fg);
+  transition:
+    transform var(--motion-hover),
+    color var(--motion-hover);
 }
 
 .sidebar-brand:hover .sidebar-back,
 .sidebar-brand:focus-visible .sidebar-back {
+  color: var(--color-fg);
   transform: translateX(-2px);
+}
+
+.sidebar-brand .site-title {
+  font-size: 1.05rem;
 }
 
 .sidebar-section-title {
