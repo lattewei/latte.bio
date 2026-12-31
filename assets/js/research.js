@@ -305,35 +305,17 @@
         '<ul class="note-list">' +
         notes
           .map(function (note) {
-            var meta = [];
-            if (note.dateLabel) {
-              meta.push(
-                '<time datetime="' +
-                  escapeAttr(note.date) +
-                  '">' +
-                  escapeHtml(note.dateLabel) +
-                  "</time>"
-              );
-            }
-            meta.push("<span>" + note.readingMinutes + " min read</span>");
-            var metaHtml = meta.join('<span class="note-item-sep" aria-hidden="true">·</span>');
             var description = note.description
               ? '<p class="note-item-desc">' + escapeHtml(note.description) + "</p>"
               : "";
             return (
               '<li class="note-item">' +
-              '<p class="note-item-meta">' +
-              metaHtml +
-              "</p>" +
-              '<div class="note-item-main">' +
               '<h2 class="note-item-title"><a href="?article=' +
               encodeURIComponent(note.slug) +
               '">' +
               escapeHtml(note.title) +
               "</a></h2>" +
               description +
-              "</div>" +
-              '<span class="note-item-arrow" aria-hidden="true">→</span>' +
               "</li>"
             );
           })
@@ -349,9 +331,7 @@
       '<h1 class="note-title">Research</h1>' +
       '<p class="note-lede">Articles and notes from my projects, starting with a digital twin of a photovoltaic panel.</p>' +
       "</header>" +
-      '<section aria-label="Notes">' +
       list +
-      "</section>" +
       "</article>";
     document.title = DEFAULT_TITLE;
     scrollToHash();
