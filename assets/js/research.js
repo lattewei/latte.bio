@@ -10,6 +10,7 @@
   var sidebarClose = document.getElementById("sidebar-close");
   var scrim = document.getElementById("sidebar-scrim");
   var mainArea = document.querySelector(".research-main");
+  var topbar = document.querySelector(".research-topbar");
   var desktopQuery = window.matchMedia("(min-width: 60rem)");
   var sidebarOpen = false;
   var md = null;
@@ -31,11 +32,12 @@
   /* Mobile sidebar drawer. */
 
   function openSidebar() {
-    if (sidebarOpen) return;
+    if (sidebarOpen || !document.body.classList.contains("has-toc")) return;
     sidebarOpen = true;
     document.body.classList.add("sidebar-open");
     menuToggle.setAttribute("aria-expanded", "true");
     if (mainArea) mainArea.inert = true;
+    if (topbar) topbar.inert = true;
     window.requestAnimationFrame(function () {
       sidebarClose.focus();
     });
@@ -47,6 +49,7 @@
     document.body.classList.remove("sidebar-open");
     menuToggle.setAttribute("aria-expanded", "false");
     if (mainArea) mainArea.inert = false;
+    if (topbar) topbar.inert = false;
     if (returnFocus) menuToggle.focus();
   }
 
@@ -353,47 +356,6 @@
 
   /* Page regions. */
 
-  var NOTE_ICON =
-    '<span class="sidebar-icon" aria-hidden="true">' +
-    '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>' +
-    "</span>";
-
-  function renderSidebarNotes(notes) {
-    var list = document.getElementById("sidebar-notes");
-    list.innerHTML = notes
-      .map(function (note) {
-        return (
-          '<li><a class="sidebar-link sidebar-note-link" data-slug="' +
-          escapeAttr(note.slug) +
-          '" href="?article=' +
-          encodeURIComponent(note.slug) +
-          '">' +
-          NOTE_ICON +
-          '<span class="sidebar-note-text">' +
-          '<span class="sidebar-note-title">' +
-          escapeHtml(note.title) +
-          "</span>" +
-          (note.dateShort
-            ? '<span class="sidebar-note-date">' + escapeHtml(note.dateShort) + "</span>"
-            : "") +
-          "</span></a></li>"
-        );
-      })
-      .join("");
-  }
-
-  function setCurrentNote(activeSlug) {
-    var overviewLink = document.getElementById("overview-link");
-    if (overviewLink) {
-      if (activeSlug === "") overviewLink.setAttribute("aria-current", "page");
-      else overviewLink.removeAttribute("aria-current");
-    }
-    Array.prototype.forEach.call(document.querySelectorAll(".sidebar-note-link"), function (link) {
-      if (link.getAttribute("data-slug") === activeSlug) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-  }
-
   function setupScrollSpy(entries) {
     if (scrollSpyHandler) {
       window.removeEventListener("scroll", scrollSpyHandler);
@@ -442,6 +404,7 @@
     if (!entries.length) {
       nav.hidden = true;
       list.innerHTML = "";
+      document.body.classList.remove("has-toc");
       if (scrollSpyHandler) {
         window.removeEventListener("scroll", scrollSpyHandler);
         scrollSpyHandler = null;
@@ -462,6 +425,7 @@
       })
       .join("");
     nav.hidden = false;
+    document.body.classList.add("has-toc");
     setupScrollSpy(entries);
   }
 
@@ -528,7 +492,6 @@
       "</article>";
     document.title = DEFAULT_TITLE;
     setToc([]);
-    setCurrentNote("");
     scrollToHash();
   }
 
@@ -569,7 +532,6 @@
     content.appendChild(article);
 
     document.title = note.title + " · Research · latte";
-    setCurrentNote(note.slug);
     setToc(rendered.toc);
     scrollToHash();
   }
@@ -587,12 +549,15 @@
       "</article>";
     document.title = "Note not found · Research · latte";
     setToc([]);
-    setCurrentNote("__missing__");
   }
 
   function init() {
+    if (new URLSearchParams(window.location.search).get("article")) {
+      document.body.classList.add("has-toc");
+    }
     md = createRenderer();
     if (!md) {
+      document.body.classList.remove("has-toc");
       content.innerHTML =
         '<p class="research-status">The Markdown renderer could not be loaded, so the notes cannot be displayed.</p>';
       return;
@@ -602,7 +567,6 @@
 
     loadNotes()
       .then(function (notes) {
-        renderSidebarNotes(notes);
         var slug = new URLSearchParams(window.location.search).get("article");
         if (!slug) {
           renderOverview(notes);
@@ -623,6 +587,7 @@
       })
       .catch(function (error) {
         console.warn("Research: could not load the notes", error);
+        document.body.classList.remove("has-toc");
         content.innerHTML =
           '<p class="research-status">Could not load the notes, which requires serving the site over HTTP rather than opening the file directly. <a href="./">Try again</a></p>';
       });
