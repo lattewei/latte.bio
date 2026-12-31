@@ -329,7 +329,6 @@
       '<article class="note note-overview">' +
       '<header class="note-header">' +
       '<h1 class="note-title">Research</h1>' +
-      '<p class="note-lede">Articles and notes from my projects, starting with a digital twin of a photovoltaic panel.</p>' +
       "</header>" +
       list +
       "</article>";
