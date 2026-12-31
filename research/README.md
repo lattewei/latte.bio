@@ -10,7 +10,7 @@ There is no build step and nothing to install.
 - `research/articles/*.md`: notes, one file per article.
 - `research/articles/images/`: figures referenced by the notes.
 - `assets/css/research.css`: layout and prose styles.
-- `assets/js/research.js`: loading, Markdown rendering, and the contents panel.
+- `assets/js/research.js`: loading and Markdown rendering.
 - `assets/vendor/`: vendored `markdown-it`, KaTeX, and the math plugin.
 
 ## Writing a note

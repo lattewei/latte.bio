@@ -6,15 +6,7 @@
   var WORDS_PER_MINUTE = 200;
 
   var content = document.getElementById("main");
-  var menuToggle = document.getElementById("menu-toggle");
-  var sidebarClose = document.getElementById("sidebar-close");
-  var scrim = document.getElementById("sidebar-scrim");
-  var mainArea = document.querySelector(".research-main");
-  var topbar = document.querySelector(".research-topbar");
-  var desktopQuery = window.matchMedia("(min-width: 80rem)");
-  var sidebarOpen = false;
   var md = null;
-  var scrollSpyHandler = null;
 
   function escapeHtml(value) {
     return String(value)
@@ -28,62 +20,6 @@
   function escapeAttr(value) {
     return escapeHtml(value);
   }
-
-  /* Mobile sidebar drawer. */
-
-  function openSidebar() {
-    if (sidebarOpen || !document.body.classList.contains("has-toc")) return;
-    sidebarOpen = true;
-    document.body.classList.add("sidebar-open");
-    menuToggle.setAttribute("aria-expanded", "true");
-    if (mainArea) mainArea.inert = true;
-    if (topbar) topbar.inert = true;
-    window.requestAnimationFrame(function () {
-      sidebarClose.focus();
-    });
-  }
-
-  function closeSidebar(returnFocus) {
-    if (!sidebarOpen) return;
-    sidebarOpen = false;
-    document.body.classList.remove("sidebar-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    if (mainArea) mainArea.inert = false;
-    if (topbar) topbar.inert = false;
-    if (returnFocus) menuToggle.focus();
-  }
-
-  menuToggle.addEventListener("click", function () {
-    if (sidebarOpen) closeSidebar(true);
-    else openSidebar();
-  });
-
-  sidebarClose.addEventListener("click", function () {
-    closeSidebar(true);
-  });
-
-  scrim.addEventListener("click", function () {
-    closeSidebar(true);
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && sidebarOpen) {
-      event.preventDefault();
-      closeSidebar(true);
-    }
-  });
-
-  document.getElementById("toc").addEventListener("click", function (event) {
-    var link = event.target && event.target.closest ? event.target.closest("a") : null;
-    if (link && sidebarOpen) closeSidebar(false);
-  });
-
-  function onDesktopChange() {
-    if (desktopQuery.matches) closeSidebar(false);
-  }
-
-  if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", onDesktopChange);
-  else if (desktopQuery.addListener) desktopQuery.addListener(onDesktopChange);
 
   /* Dates and reading time. */
 
@@ -246,22 +182,15 @@
   }
 
   function renderMarkdown(source) {
-    var toc = [];
     md.renderer.rules.heading_open = function (tokens, idx, options, env, self) {
       var token = tokens[idx];
       var inline = tokens[idx + 1];
-      var level = parseInt(token.tag.slice(1), 10);
       var raw = inline && inline.type === "inline" ? inline.content : "";
       var text = plainInline(raw);
-      var id = uniqueId(text, env);
-      token.attrSet("id", id);
-      if ((level === 2 || level === 3) && text) {
-        toc.push({ level: level, id: id, text: text });
-      }
+      if (text) token.attrSet("id", uniqueId(text, env));
       return self.renderToken(tokens, idx, options);
     };
-    var html = md.render(source, { usedIds: Object.create(null) });
-    return { html: html, toc: toc };
+    return md.render(source, { usedIds: Object.create(null) });
   }
 
   function prepareContent(html) {
@@ -354,81 +283,6 @@
     return template;
   }
 
-  /* Page regions. */
-
-  function setupScrollSpy(entries) {
-    if (scrollSpyHandler) {
-      window.removeEventListener("scroll", scrollSpyHandler);
-      scrollSpyHandler = null;
-    }
-
-    var links = {};
-    Array.prototype.forEach.call(document.querySelectorAll("#toc .toc-link"), function (link) {
-      links[decodeURIComponent(link.getAttribute("href").slice(1))] = link;
-    });
-    var headings = entries
-      .map(function (entry) {
-        return document.getElementById(entry.id);
-      })
-      .filter(Boolean);
-    if (!headings.length) return;
-
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var activeId = headings[0].id;
-      for (var i = 0; i < headings.length; i++) {
-        if (headings[i].getBoundingClientRect().top <= 96) activeId = headings[i].id;
-      }
-      var doc = document.documentElement;
-      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
-        activeId = headings[headings.length - 1].id;
-      }
-      Object.keys(links).forEach(function (id) {
-        links[id].classList.toggle("is-active", id === activeId);
-      });
-    }
-
-    scrollSpyHandler = function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", scrollSpyHandler, { passive: true });
-    update();
-  }
-
-  function setToc(entries) {
-    var nav = document.getElementById("toc-nav");
-    var list = document.getElementById("toc");
-    if (!entries.length) {
-      nav.hidden = true;
-      list.innerHTML = "";
-      document.body.classList.remove("has-toc");
-      if (scrollSpyHandler) {
-        window.removeEventListener("scroll", scrollSpyHandler);
-        scrollSpyHandler = null;
-      }
-      return;
-    }
-    list.innerHTML = entries
-      .map(function (entry) {
-        return (
-          '<li class="toc-item toc-item--h' +
-          entry.level +
-          '"><a class="toc-link" href="#' +
-          escapeAttr(entry.id) +
-          '">' +
-          escapeHtml(entry.text) +
-          "</a></li>"
-        );
-      })
-      .join("");
-    nav.hidden = false;
-    document.body.classList.add("has-toc");
-    setupScrollSpy(entries);
-  }
-
   function scrollToHash() {
     if (!window.location.hash) return;
     var id;
@@ -491,13 +345,11 @@
       "</section>" +
       "</article>";
     document.title = DEFAULT_TITLE;
-    setToc([]);
     scrollToHash();
   }
 
   function renderNote(note) {
-    var rendered = renderMarkdown(note.body);
-    var template = prepareContent(rendered.html);
+    var template = prepareContent(renderMarkdown(note.body));
 
     var metaParts = [];
     if (note.dateLabel) {
@@ -532,7 +384,6 @@
     content.appendChild(article);
 
     document.title = note.title + " · Research · latte";
-    setToc(rendered.toc);
     scrollToHash();
   }
 
@@ -548,16 +399,11 @@
       '<p><a href="./">Back to overview</a></p>' +
       "</article>";
     document.title = "Note not found · Research · latte";
-    setToc([]);
   }
 
   function init() {
-    if (new URLSearchParams(window.location.search).get("article")) {
-      document.body.classList.add("has-toc");
-    }
     md = createRenderer();
     if (!md) {
-      document.body.classList.remove("has-toc");
       content.innerHTML =
         '<p class="research-status">The Markdown renderer could not be loaded, so the notes cannot be displayed.</p>';
       return;
@@ -587,7 +433,6 @@
       })
       .catch(function (error) {
         console.warn("Research: could not load the notes", error);
-        document.body.classList.remove("has-toc");
         content.innerHTML =
           '<p class="research-status">Could not load the notes, which requires serving the site over HTTP rather than opening the file directly. <a href="./">Try again</a></p>';
       });
