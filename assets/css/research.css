@@ -675,13 +675,13 @@ body.sidebar-open {
   font-size: 0.9em;
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 80rem) {
   .research-shell {
     grid-template-columns: minmax(0, 1fr);
   }
 
   body.has-toc .research-shell {
-    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 1fr);
   }
 
   .research-main {
@@ -689,18 +689,23 @@ body.sidebar-open {
     grid-row: 1;
   }
 
-  .research-sidebar {
+  body.has-toc .research-main {
     grid-column: 2;
+  }
+
+  .research-sidebar {
+    grid-column: 3;
     grid-row: 1;
+    justify-self: start;
     position: sticky;
     inset: auto;
     top: 3.5rem;
     z-index: auto;
-    width: auto;
+    width: 17.5rem;
     height: auto;
     max-height: calc(100dvh - 3.5rem);
     align-self: start;
-    padding: 3.25rem 1.35rem 2rem 1.5rem;
+    padding: 3.25rem 1rem 2rem 1.5rem;
     overflow-y: auto;
     background: transparent;
     border-left: 1px solid var(--color-border);

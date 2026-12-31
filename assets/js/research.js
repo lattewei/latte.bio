@@ -11,7 +11,7 @@
   var scrim = document.getElementById("sidebar-scrim");
   var mainArea = document.querySelector(".research-main");
   var topbar = document.querySelector(".research-topbar");
-  var desktopQuery = window.matchMedia("(min-width: 60rem)");
+  var desktopQuery = window.matchMedia("(min-width: 80rem)");
   var sidebarOpen = false;
   var md = null;
   var scrollSpyHandler = null;
