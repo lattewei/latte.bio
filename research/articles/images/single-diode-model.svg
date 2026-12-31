@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">Single-diode equivalent circuit of a photovoltaic module</title>
+  <desc id="desc">A photocurrent source in parallel with a diode and a shunt resistance, connected through a series resistance to the output terminals.</desc>
+  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top rail -->
+    <path d="M150 100 H480" />
+    <path d="M550 100 H626" />
+    <!-- Bottom rail -->
+    <path d="M150 230 H626" />
+
+    <!-- Photocurrent source branch -->
+    <path d="M150 100 V139" />
+    <circle cx="150" cy="165" r="26" />
+    <path d="M150 230 V191" />
+    <path d="M150 179 V152" />
+    <path d="M150 146 L144 158 H156 Z" fill="#ffffff" />
+
+    <!-- Diode branch -->
+    <path d="M310 100 V148" />
+    <path d="M292 148 H328 L310 172 Z" fill="#ffffff" />
+    <path d="M290 172 H330" />
+    <path d="M310 172 V230" />
+
+    <!-- Shunt resistance branch -->
+    <path d="M440 100 V140" />
+    <rect x="431" y="140" width="18" height="50" rx="1" />
+    <path d="M440 190 V230" />
+
+    <!-- Series resistance -->
+    <rect x="480" y="91" width="70" height="18" rx="1" />
+
+    <!-- Output current arrow -->
+    <path d="M568 100 H600" />
+    <path d="M612 100 L598 94 V106 Z" fill="#ffffff" />
+
+    <!-- Terminals -->
+    <circle cx="630" cy="100" r="4" />
+    <circle cx="630" cy="230" r="4" />
+
+    <!-- Terminal voltage arrow -->
+    <path d="M680 114 V216" />
+    <path d="M680 102 L675 114 H685 Z" fill="#ffffff" />
+    <path d="M680 228 L675 216 H685 Z" fill="#ffffff" />
+  </g>
+
+  <!-- Junction dots -->
+  <g fill="#ffffff">
+    <circle cx="150" cy="100" r="4" />
+    <circle cx="310" cy="100" r="4" />
+    <circle cx="440" cy="100" r="4" />
+    <circle cx="150" cy="230" r="4" />
+    <circle cx="310" cy="230" r="4" />
+    <circle cx="440" cy="230" r="4" />
+  </g>
+
+  <!-- Labels -->
+  <g fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="20">
+    <text x="114" y="172" text-anchor="end">
+      <tspan font-style="italic">I</tspan><tspan font-size="14" dy="5">ph</tspan>
+    </text>
+    <text x="342" y="170" font-style="italic">D</text>
+    <text x="462" y="172">
+      <tspan font-style="italic">R</tspan><tspan font-size="14" dy="5">sh</tspan>
+    </text>
+    <text x="515" y="74" text-anchor="middle">
+      <tspan font-style="italic">R</tspan><tspan font-size="14" dy="5">s</tspan>
+    </text>
+    <text x="586" y="82" text-anchor="middle" font-style="italic">I</text>
+    <text x="650" y="93" text-anchor="middle">+</text>
+    <text x="650" y="238" text-anchor="middle">−</text>
+    <text x="698" y="170" text-anchor="middle" font-style="italic">V</text>
+  </g>
+</svg>
